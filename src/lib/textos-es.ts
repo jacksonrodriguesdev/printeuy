@@ -46,6 +46,7 @@ const PALAVRAS: Array<[RegExp, string]> = (
     ["Orientación de la Arte", "Orientación del arte"],
     ["Vinco", "Plegado"],
     ["Tampografia", "Tampografía"],
+    ["copias iguais", "copias iguales"],
     [" ao ", " al "],
     // Palavras soltas
     ["Acoplagem", "Acoplamiento"],
