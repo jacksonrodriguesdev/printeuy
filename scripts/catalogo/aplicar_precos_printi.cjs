@@ -17,7 +17,7 @@ const fs = require("fs");
 const path = require("path");
 const { PrismaClient } = require("@prisma/client");
 
-const MARGEM = 350;
+const MARGEM = 200;
 const FRETE = 35;
 const venda = (c) => Math.round((c * (1 + MARGEM / 100) + FRETE) * 100) / 100;
 
@@ -105,7 +105,7 @@ const q = (v) =>
 
     if (SQL) {
       const L = [
-        "-- Preços da Printi no site (custo × 4,5 + R$ 35). Rodar no phpMyAdmin, aba SQL.",
+        "-- Preços da Printi no site (custo × 3 + R$ 35). Rodar no phpMyAdmin, aba SQL.",
         "-- Pode rodar de novo: apaga e recria as variações.",
         "SET NAMES utf8mb4;",
         fs.readFileSync(path.join(__dirname, "../../dados/deploy/tabela_variacoes.sql"), "utf8").trim(),

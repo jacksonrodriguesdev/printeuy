@@ -71,7 +71,7 @@ const nomePt = (n) =>
 
 // Preço público da 360 (título da página: "25 Porta óculos : R$ 257,75" ou "... 1000 por R$ 63,99"):
 // quantidade inicial e o valor em R$ = nosso CUSTO. A venda é vendaGrafica(custo, MARGEM) no site.
-const MARGEM = 400; // % (= MARGEM_360 em src/lib/precos.ts)
+const MARGEM = 200; // % (= MARGEM_360 em src/lib/precos.ts)
 const FRETE = 35; // = FRETE_PEDIDO_BRL
 const venda = (c) => Math.round((c * (1 + MARGEM / 100) + FRETE) * 100) / 100;
 function precoPublico(p) {

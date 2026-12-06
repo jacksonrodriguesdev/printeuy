@@ -8,13 +8,13 @@ import { descontoPara, type Regra } from "./campanha-comum";
 // cotação. Vale por cima da chave «Mostrar preços no site» do admin.
 export const PRECOS_NO_SITE = true;
 
-// Regra de preço da gráfica (catálogo Printi): venda = custo × (1 + 350%) + frete.
+// Regra de preço da gráfica: venda = custo × (1 + margem) + frete (margem 200% = custo × 3).
 // O frete da Printi (R$ 35 por pedido) entra em CADA preço (cada quantidade de cada variação),
 // assim nem o pedido mais barato dá prejuízo. Mudou a regra? Só aqui: kits prontos, variações e o
 // "Desde" dos cartões usam esta conta (o "Desde" é gravado em preco_brl por
 // scripts/catalogo/aplicar_precos_printi.cjs; rode de novo depois de mudar).
-export const MARGEM_GRAFICA = 350; // % (catálogo Printi)
-export const MARGEM_360 = 400; // % (catálogo 360imprimir: preço público da quantidade inicial)
+export const MARGEM_GRAFICA = 200; // % (catálogo Printi)
+export const MARGEM_360 = 200; // % (catálogo 360imprimir: preço público da quantidade inicial)
 export const FRETE_PEDIDO_BRL = 35;
 // margem: a do produto (pecas_detalhes.dados.margem, gravada pelo importador); sem ela, a da Printi
 export const vendaGrafica = (custo: number, margem: number = MARGEM_GRAFICA) =>

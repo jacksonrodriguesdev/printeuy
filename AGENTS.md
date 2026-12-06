@@ -23,7 +23,7 @@ Variáveis em `.env` (modelo em `.env.example`). Banco: `printeuy`. Fotos/vídeo
   `scripts/catalogo/glossario_grafica.cjs`), fotos em `pecas_img`, configurador em `pecas_detalhes` (JSON:
   combinações com preço por quantidade, opções, descrição HTML, FAQ, vídeos).
 - Categorias da loja: `CATEGORIAS` em `src/lib/navegacao.ts` (o importador usa os mesmos nomes).
-- Preço: venda = custo Printi × 4,5 (+350%) + R$ 35 de frete, em cada preço de cada quantidade
+- Preço: venda = custo × 3 (+200%) + R$ 35 de frete, em cada preço de cada quantidade
   (`vendaGrafica`, `MARGEM_GRAFICA`, `FRETE_PEDIDO_BRL` em `src/lib/precos.ts`; `PRECOS_NO_SITE`
   liga/desliga todos os preços). Os kits prontos (`pecas_detalhes.combinacoes`, `precosSaoCusto`) e
   cada variação (tabela `pecas_variacoes`, custos baixados por `../scripts/precos_printi.cjs`) guardam o
@@ -34,7 +34,7 @@ Variáveis em `.env` (modelo em `.env.example`). Banco: `printeuy`. Fotos/vídeo
 ## Catálogo (360imprimir)
 
 - 330 produtos extras (brindes, papelaria, banners…) com SKU `360-<slug>`, sem opções. Preço: o público
-  da quantidade inicial (título da página) × 5 (+400%, `MARGEM_360`) + R$ 35, em 291 deles; os outros só
+  da quantidade inicial (título da página) × 3 (+200%, `MARGEM_360`) + R$ 35, em 291 deles; os outros só
   cotação. Extração: `node ../scripts/extrair_360.cjs` (páginas públicas; a API de preços deles bloqueia
   robôs). Fotos no bucket R2 `360` (`pub-507a…/360imprimir/...`, URL completa em `imagem_principal`).
 - Nome em espanhol e categoria: `scripts/catalogo/mapa_360.tsv`. Importação (não mexe na Printi):
