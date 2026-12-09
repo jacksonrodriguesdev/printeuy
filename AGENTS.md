@@ -24,7 +24,8 @@ Variáveis em `.env` (modelo em `.env.example`). Banco: `printeuy`. Fotos/vídeo
   combinações com preço por quantidade, opções, descrição HTML, FAQ, vídeos).
 - Categorias da loja: `CATEGORIAS` em `src/lib/navegacao.ts` (o importador usa os mesmos nomes).
 - Preço: venda = custo × 3 (+200%) + R$ 35 de frete, em cada preço de cada quantidade
-  (`vendaGrafica`, `MARGEM_GRAFICA`, `FRETE_PEDIDO_BRL` em `src/lib/precos.ts`; `PRECOS_NO_SITE`
+  (`vendaGrafica`, `MARGEM_GRAFICA`, `FRETE_PEDIDO_BRL` em `src/lib/precos.ts`; hoje `PRECOS_NO_SITE = false`
+  esconde todos os preços e `SO_WHATSAPP = true` tira a lista de cotação, deixando só o WhatsApp; `PRECOS_NO_SITE`
   liga/desliga todos os preços). Os kits prontos (`pecas_detalhes.combinacoes`, `precosSaoCusto`) e
   cada variação (tabela `pecas_variacoes`, custos baixados por `../scripts/precos_printi.cjs`) guardam o
   CUSTO; a venda é calculada no servidor (`getDetalhesGraficaFn`, `precoVariacaoFn`).

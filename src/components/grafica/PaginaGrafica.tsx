@@ -19,7 +19,7 @@ import {
 import { SiteHeader } from "@/components/SiteHeader";
 import { ProductRail } from "@/components/home/ProductRail";
 import { usePrecos } from "@/components/PrecoTag";
-import { fmtUYU, uyuDeBrl, type ConfigPrecos } from "@/lib/precos";
+import { fmtUYU, uyuDeBrl, SO_WHATSAPP, type ConfigPrecos } from "@/lib/precos";
 import { whatsappContactUrl } from "@/lib/whatsapp";
 import { nomeProduto } from "@/lib/pecas-es";
 import { SITE_URL } from "@/lib/site";
@@ -712,13 +712,15 @@ export function PaginaGrafica({
                 <MessageCircle className="h-5 w-5 text-emerald-400" />
                 {total ? "Pedir por WhatsApp" : "Pedir cotización por WhatsApp"}
               </a>
-              <button
-                onClick={adicionar}
-                className="mt-2 flex h-11 w-full items-center justify-center gap-2 rounded-full border border-zinc-300 text-sm font-semibold text-zinc-900 transition hover:border-zinc-900"
-              >
-                {naCotacao ? <Check className="h-4 w-4" /> : <ShoppingCart className="h-4 w-4" />}
-                {naCotacao ? "En tu cotización" : "Agregar a mi cotización"}
-              </button>
+              {!SO_WHATSAPP && (
+                <button
+                  onClick={adicionar}
+                  className="mt-2 flex h-11 w-full items-center justify-center gap-2 rounded-full border border-zinc-300 text-sm font-semibold text-zinc-900 transition hover:border-zinc-900"
+                >
+                  {naCotacao ? <Check className="h-4 w-4" /> : <ShoppingCart className="h-4 w-4" />}
+                  {naCotacao ? "En tu cotización" : "Agregar a mi cotización"}
+                </button>
+              )}
               <ul className="mt-5 space-y-3 border-t border-zinc-200 pt-4 text-xs text-zinc-600">
                 <li className="flex gap-2.5">
                   <FileUp className="h-4 w-4 shrink-0 text-zinc-900" />

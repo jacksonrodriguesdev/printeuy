@@ -30,6 +30,7 @@ import { nomeProduto } from "@/lib/pecas-es";
 import { whatsappContactUrl } from "@/lib/whatsapp";
 import { urlCategoria } from "@/lib/seo-imprenta";
 import { cn } from "@/lib/utils";
+import { SO_WHATSAPP } from "@/lib/precos";
 
 // Header do PRINTE UY (mesma estrutura da Printi, mais fluido):
 // 1. faixa preta fina (atalhos + frase da marca), some ao rolar;
@@ -356,19 +357,21 @@ export function SiteHeader() {
               </Link>
             )}
             {user && <SinoNotificacoes />}
-            <button
-              type="button"
-              onClick={() => setIsCartOpen(true)}
-              aria-label={`Carrito con ${itens} ítems`}
-              className={botaoIcone}
-            >
-              <ShoppingCart className="h-5 w-5" />
-              {itens > 0 && (
-                <span className="absolute right-1 top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-accent px-1 text-[10px] font-bold text-white ring-2 ring-white">
-                  {itens}
-                </span>
-              )}
-            </button>
+            {!SO_WHATSAPP && (
+              <button
+                type="button"
+                onClick={() => setIsCartOpen(true)}
+                aria-label={`Carrito con ${itens} ítems`}
+                className={botaoIcone}
+              >
+                <ShoppingCart className="h-5 w-5" />
+                {itens > 0 && (
+                  <span className="absolute right-1 top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-accent px-1 text-[10px] font-bold text-white ring-2 ring-white">
+                    {itens}
+                  </span>
+                )}
+              </button>
+            )}
           </div>
         </div>
 

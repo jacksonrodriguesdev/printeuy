@@ -6,7 +6,11 @@ import { descontoPara, type Regra } from "./campanha-comum";
 
 // Com false, nenhum preço aparece (cartões, página do produto, dados do Google, feeds): site só de
 // cotação. Vale por cima da chave «Mostrar preços no site» do admin.
-export const PRECOS_NO_SITE = true;
+export const PRECOS_NO_SITE = false;
+
+// Só o botão do WhatsApp: sem lista de cotação (o "+" dos cartões, "Agregar a mi cotización" e o
+// carrinho do topo somem). O cliente pede tudo pelo WhatsApp, direto da página do produto.
+export const SO_WHATSAPP = true;
 
 // Regra de preço da gráfica: venda = custo × (1 + margem) + frete (margem 200% = custo × 3).
 // O frete da Printi (R$ 35 por pedido) entra em CADA preço (cada quantidade de cada variação),
